@@ -2,50 +2,38 @@
   var d = document, WA = '5584998654564';
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- hero: leitura do traço ----------
-     A peça mais forte num quadro, com fios apontando o que faz o realismo dele.
-     Entrada em ~1,4 s; depois um detalhe por vez acende (luz na pele + rótulo), 1,25 s cada, ciclo de 5 s. */
-  var lei = d.getElementById('leitura'), quadroH = d.getElementById('hQuadro'), fios = d.getElementById('fios');
-  var rots = [].slice.call(d.querySelectorAll('#rots .rot')), NS = 'http://www.w3.org/2000/svg', linhas = [];
-  function tracar() {
-    var L = lei.getBoundingClientRect(), Q = quadroH.querySelector('img').getBoundingClientRect();
-    fios.setAttribute('viewBox', '0 0 ' + L.width + ' ' + L.height);
-    fios.innerHTML = ''; linhas = [];
-    rots.forEach(function (r, i) {
-      var x = Q.left - L.left + Q.width * parseFloat(r.style.getPropertyValue('--x')), y = Q.top - L.top + Q.height * parseFloat(r.style.getPropertyValue('--y'));
-      var esq = r.classList.contains('rot-e'), R = r.getBoundingClientRect();
-      var ly = R.top - L.top + 11, lx = esq ? R.right - L.left + 10 : R.left - L.left - 10;
-      var cx = esq ? Q.left - L.left - 18 : Q.right - L.left + 18;
-      var p = d.createElementNS(NS, 'path');
-      var dentro = esq ? R.right > Q.left : R.left < Q.right;
-      if (dentro) { ly = R.top - L.top + R.height / 2; lx = esq ? R.right - L.left : R.left - L.left; }
-      p.setAttribute('d', dentro ? 'M' + lx + ' ' + ly + 'L' + x + ' ' + y : 'M' + lx + ' ' + ly + 'H' + cx + 'L' + x + ' ' + y);
-      var c = d.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 4);
-      var g = d.createElementNS(NS, 'g'); g.appendChild(p); g.appendChild(c); fios.appendChild(g);
-      var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = fios.classList.contains('feito') ? 0 : len;
-      p.style.setProperty('--len', len); g.style.setProperty('--i', i);
-      linhas.push(g);
-    });
+  /* ---------- hero: a peça abre em close e afasta até inteira, com a ficha ao lado ----------
+     ~1,3 s por abertura, ciclo de 5 s, 6 peças. Só transform/opacity. */
+  var hero = d.getElementById('inicio');
+  var OBRAS_H = [{"n": "007", "f": [0.53, 0.38], "z": 2.6, "alt": "Mulher e serpente, tatuagem de Leo Tattoo", "a": ["Mulher e serpente", "Atenção a cada traço"], "b": ["Perna", "Realismo preto e cinza"]}, {"n": "h3_02", "f": [0.58, 0.37], "z": 2.6, "alt": "Zeus, tatuagem de Leo Tattoo", "a": ["Zeus", "Mitologia no braço"], "b": ["Braço", "Realismo preto e cinza"]}, {"n": "009", "f": [0.52, 0.36], "z": 2.4, "alt": "Máscara Hannya, tatuagem de Leo Tattoo", "a": ["Máscara Hannya", "Rosto e máscara"], "b": ["Preto e cinza", "Realismo"]}, {"n": "h2_01", "f": [0.74, 0.74], "z": 2.4, "alt": "Onça, tatuagem de Leo Tattoo", "a": ["Onça", "Pintas em sombreado"], "b": ["Costas", "Realismo preto e cinza"]}, {"n": "011", "f": [0.5, 0.6], "z": 2.4, "alt": "Indígena, tatuagem de Leo Tattoo", "a": ["Indígena", "Cocar e retrato"], "b": ["Braço", "Realismo preto e cinza"]}, {"n": "018", "f": [0.5, 0.45], "z": 2.4, "alt": "Jesus e as três cruzes, tatuagem de Leo Tattoo", "a": ["Jesus e as três cruzes", "Fé"], "b": ["Braço", "Realismo preto e cinza"]}];
+  var CICLO = 5000, ZOOM = 1300, EASE = 'cubic-bezier(.2,.75,.1,1)';
+  var jan = d.getElementById('qJanela'), fA = d.getElementById('fichaA'), fB = d.getElementById('fichaB');
+  OBRAS_H.forEach(function (o, i) { if (i) { var im = new Image(); im.src = 'img/g/' + o.n + '.webp'; } });
+  function ficha(el, v) {
+    el.classList.add('troca');
+    setTimeout(function () { el.querySelector('.f-t').textContent = v[0]; el.querySelector('.f-s').textContent = v[1]; el.classList.remove('troca'); }, 300);
   }
-  function ligar(i) {
-    rots.forEach(function (r, k) { r.classList.toggle('on', k === i); });
-    linhas.forEach(function (g, k) { g.classList.toggle('on', k === i); });
-    var r = rots[i];
-    quadroH.style.setProperty('--fx', (parseFloat(r.style.getPropertyValue('--x')) * 100).toFixed(1) + '%');
-    quadroH.style.setProperty('--fy', (parseFloat(r.style.getPropertyValue('--y')) * 100).toFixed(1) + '%');
+  function abrir(i, primeira) {
+    var o = OBRAS_H[i], im = jan.querySelector('img:last-child');
+    if (!primeira) {
+      im = d.createElement('img'); im.src = 'img/g/' + o.n + '.webp'; im.alt = o.alt; im.width = 1280; im.height = 1600;
+      jan.appendChild(im);
+      var velhas = [].slice.call(jan.querySelectorAll('img')).slice(0, -1);
+      setTimeout(function () { velhas.forEach(function (v) { v.remove(); }); }, 450);
+      ficha(fA, o.a); ficha(fB, o.b);
+    }
+    im.style.transformOrigin = (o.f[0] * 100) + '% ' + (o.f[1] * 100) + '%';
+    im.animate([{ transform: 'scale(' + o.z + ')', opacity: 0 }, { opacity: 1, offset: .16 }, { transform: 'scale(1)', opacity: 1 }],
+      { duration: ZOOM, easing: EASE, fill: 'both' });
+    im.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.03)' }], { duration: CICLO - ZOOM, delay: ZOOM, easing: 'linear', fill: 'forwards' });
   }
-  function iniciar() {
-    tracar();
-    if (reduz) { fios.classList.add('feito'); lei.classList.add('pronto'); linhas.forEach(function (g) { g.querySelector('path').style.strokeDashoffset = 0; }); ligar(1); return; }
-    requestAnimationFrame(function () { lei.classList.add('pronto'); linhas.forEach(function (g) { g.querySelector('path').style.strokeDashoffset = 0; }); });
-    setTimeout(function () { fios.classList.add('feito'); }, 1500);
-    var at = 0, vis = true; ligar(0);
-    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(lei);
-    setInterval(function () { if (!vis || d.hidden) return; at = (at + 1) % rots.length; ligar(at); }, 1250);
+  if (!reduz) {
+    var atual = 0, vis = true;
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(jan);
+    abrir(0, true);
+    setInterval(function () { if (!vis || d.hidden) return; atual = (atual + 1) % OBRAS_H.length; abrir(atual); }, CICLO);
   }
-  var imH = quadroH.querySelector('img');
-  if (imH.complete) iniciar(); else imH.addEventListener('load', iniciar);
-  var tr; addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(tracar, 120); });
+  requestAnimationFrame(function () { setTimeout(function () { hero.classList.add('pronto'); }, 30); });
 
   /* ---------- topo e gaveta ---------- */
   var topo = d.getElementById('topo'), gav = d.getElementById('gaveta'), burger = d.getElementById('burger');
