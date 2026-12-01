@@ -2,75 +2,50 @@
   var d = document, WA = '5584998654564';
   var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- hero: nome gigante e a câmera entrando no traço ----------
-     A peça aparece inteira em ~1 s. Ao rolar, aproxima até o olho da mulher
-     (pontilhado e sombra) e surge "Atenção a cada traço." Só transform/opacity. */
-  var hero = d.getElementById('inicio'), palco = d.getElementById('palco'), peca = d.getElementById('peca'), img = d.getElementById('pecaImg');
-  var nomeW = d.getElementById('nomeWrap'), base = d.getElementById('heroBase'), frase = d.getElementById('tracoFrase');
-  var FOCO = [.575, .444], ESCALA = 5.2, foco = null;
-  function medir() {
-    peca.style.transform = 'none';
-    var r = img.getBoundingClientRect(), f = peca.getBoundingClientRect();
-    if (!r.width) return;
-    foco = { x: r.left + r.width * FOCO[0], y: r.top + r.height * FOCO[1] };
-    peca.style.transformOrigin = (foco.x - f.left) + 'px ' + (foco.y - f.top) + 'px';
-    rolarHero();
+  /* ---------- hero: leitura do traço ----------
+     A peça mais forte num quadro, com fios apontando o que faz o realismo dele.
+     Entrada em ~1,4 s; depois um detalhe por vez acende (luz na pele + rótulo), 1,25 s cada, ciclo de 5 s. */
+  var lei = d.getElementById('leitura'), quadroH = d.getElementById('hQuadro'), fios = d.getElementById('fios');
+  var rots = [].slice.call(d.querySelectorAll('#rots .rot')), NS = 'http://www.w3.org/2000/svg', linhas = [];
+  function tracar() {
+    var L = lei.getBoundingClientRect(), Q = quadroH.querySelector('img').getBoundingClientRect();
+    fios.setAttribute('viewBox', '0 0 ' + L.width + ' ' + L.height);
+    fios.innerHTML = ''; linhas = [];
+    rots.forEach(function (r, i) {
+      var x = Q.left - L.left + Q.width * parseFloat(r.style.getPropertyValue('--x')), y = Q.top - L.top + Q.height * parseFloat(r.style.getPropertyValue('--y'));
+      var esq = r.classList.contains('rot-e'), R = r.getBoundingClientRect();
+      var ly = R.top - L.top + 11, lx = esq ? R.right - L.left + 10 : R.left - L.left - 10;
+      var cx = esq ? Q.left - L.left - 18 : Q.right - L.left + 18;
+      var p = d.createElementNS(NS, 'path');
+      var dentro = esq ? R.right > Q.left : R.left < Q.right;
+      if (dentro) { ly = R.top - L.top + R.height / 2; lx = esq ? R.right - L.left : R.left - L.left; }
+      p.setAttribute('d', dentro ? 'M' + lx + ' ' + ly + 'L' + x + ' ' + y : 'M' + lx + ' ' + ly + 'H' + cx + 'L' + x + ' ' + y);
+      var c = d.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 4);
+      var g = d.createElementNS(NS, 'g'); g.appendChild(p); g.appendChild(c); fios.appendChild(g);
+      var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = fios.classList.contains('feito') ? 0 : len;
+      p.style.setProperty('--len', len); g.style.setProperty('--i', i);
+      linhas.push(g);
+    });
   }
-  function clamp(v) { return Math.max(0, Math.min(1, v)); }
-  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-  function rolarHero() {
-    if (!foco || reduz) return;
-    var total = hero.offsetHeight - innerHeight, p = clamp(-hero.getBoundingClientRect().top / total);
-    var e = ease(clamp(p / .82));
-    var cx = innerWidth / 2, cy = innerHeight / 2;
-    peca.style.transform = 'translate(' + ((cx - foco.x) * e).toFixed(1) + 'px,' + ((cy - foco.y) * e).toFixed(1) + 'px) scale(' + (1 + (ESCALA - 1) * e).toFixed(3) + ')';
-    nomeW.style.opacity = 1 - clamp(p / .28);
-    nomeW.style.transform = 'translateY(' + (-p * 90).toFixed(1) + 'px)';
-    base.style.opacity = p > 0 ? 1 - clamp(p / .16) : '';
-    base.style.visibility = p > .16 ? 'hidden' : '';
-    palco.style.setProperty('--v', (clamp((p - .3) / .5) * .9).toFixed(3));
-    frase.style.opacity = clamp((p - .66) / .2);
-    frase.style.transform = 'translateY(calc(-50% + ' + ((1 - clamp((p - .66) / .2)) * 16).toFixed(1) + 'px))';
+  function ligar(i) {
+    rots.forEach(function (r, k) { r.classList.toggle('on', k === i); });
+    linhas.forEach(function (g, k) { g.classList.toggle('on', k === i); });
+    var r = rots[i];
+    quadroH.style.setProperty('--fx', (parseFloat(r.style.getPropertyValue('--x')) * 100).toFixed(1) + '%');
+    quadroH.style.setProperty('--fy', (parseFloat(r.style.getPropertyValue('--y')) * 100).toFixed(1) + '%');
   }
-  if (!reduz) {
-    if (img.complete) medir(); else img.addEventListener('load', medir);
-    addEventListener('resize', function () { clearTimeout(medir.t); medir.t = setTimeout(medir, 120); });
-    addEventListener('scroll', rolarHero, { passive: true });
+  function iniciar() {
+    tracar();
+    if (reduz) { fios.classList.add('feito'); lei.classList.add('pronto'); linhas.forEach(function (g) { g.querySelector('path').style.strokeDashoffset = 0; }); ligar(1); return; }
+    requestAnimationFrame(function () { lei.classList.add('pronto'); linhas.forEach(function (g) { g.querySelector('path').style.strokeDashoffset = 0; }); });
+    setTimeout(function () { fios.classList.add('feito'); }, 1500);
+    var at = 0, vis = true; ligar(0);
+    new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(lei);
+    setInterval(function () { if (!vis || d.hidden) return; at = (at + 1) % rots.length; ligar(at); }, 1250);
   }
-
-  /* ---------- fundo: fumaça de tinta em azul-noite (WebGL, meia resolução, só no desktop) ---------- */
-  var cv = d.getElementById('fumaca');
-  if (!reduz && matchMedia('(min-width:901px)').matches) {
-    var gl = cv.getContext('webgl', { alpha: false, antialias: false });
-    if (gl) {
-      var vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-      var fs = 'precision mediump float;uniform vec2 r;uniform float t;' +
-        'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}' +
-        'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}' +
-        'float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}' +
-        'void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*2.2;' +
-        'vec2 w=vec2(fb(q+vec2(0.,t*.04)),fb(q+vec2(5.2,1.3)-t*.03));float f=fb(q+2.4*w+vec2(t*.02,0.));' +
-        'float g=smoothstep(.35,.95,f)*(.55+.45*uv.y);vec3 bg=vec3(.039,.055,.078);vec3 c=mix(bg,vec3(.16,.24,.38),g*.55);c+=vec3(.05,.08,.13)*pow(w.x,3.);' +
-        'float vi=smoothstep(1.25,.25,length(uv-vec2(.5,.55)));gl_FragColor=vec4(mix(bg,c,vi),1.);}';
-      var sh = function (tp, src) { var s = gl.createShader(tp); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-      var pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-      if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-        gl.useProgram(pr);
-        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-        var lp = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
-        var ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't'), vis = true, t0 = performance.now();
-        var tam = function () { cv.width = Math.round(cv.clientWidth * .5); cv.height = Math.round(cv.clientHeight * .5); gl.viewport(0, 0, cv.width, cv.height); };
-        tam(); addEventListener('resize', tam);
-        new IntersectionObserver(function (e) { vis = e[0].isIntersecting; }).observe(palco);
-        (function quadro(now) {
-          if (vis && !d.hidden) { gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, (now - t0) / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); }
-          requestAnimationFrame(quadro);
-        })(t0);
-        requestAnimationFrame(function () { cv.classList.add('on'); });
-      }
-    }
-  }
+  var imH = quadroH.querySelector('img');
+  if (imH.complete) iniciar(); else imH.addEventListener('load', iniciar);
+  var tr; addEventListener('resize', function () { clearTimeout(tr); tr = setTimeout(tracar, 120); });
 
   /* ---------- topo e gaveta ---------- */
   var topo = d.getElementById('topo'), gav = d.getElementById('gaveta'), burger = d.getElementById('burger');
@@ -82,21 +57,17 @@
 
   /* ---------- entrada ao rolar ---------- */
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+    var meio = innerWidth / 2; es.forEach(function (e) { if (!e.isIntersecting) return; var r = e.boundingClientRect, dist = Math.abs(r.left + r.width / 2 - meio) / meio; e.target.style.transitionDelay = Math.round(Math.min(1, dist) * 240) + 'ms'; e.target.classList.add('vis'); io.unobserve(e.target); });
   }, { rootMargin: '0px 0px -6% 0px' });
-  function observar() { d.querySelectorAll('.rev:not(.vis),.item:not(.vis):not(.sai)').forEach(function (el, i) { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); }); }
+  function observar() { d.querySelectorAll('.rev:not(.vis),.item:not(.vis):not(.sai)').forEach(function (el) { io.observe(el); }); }
 
   /* ---------- portfólio ---------- */
   var grade = d.getElementById('grade'), mais = d.getElementById('mais'), filtro = 'todos';
   var passoN = matchMedia('(max-width:640px)').matches ? 12 : 24, limite = passoN;
-  d.querySelectorAll('.filtros button').forEach(function (b) {
-    var n = b.dataset.f === 'todos' ? OBRAS.length : OBRAS.filter(function (p) { return p.f === b.dataset.f; }).length;
-    var c = d.createElement('sup'); c.textContent = n; b.appendChild(c);
-  });
   OBRAS.forEach(function (p, i) {
     var f = d.createElement('figure'); f.className = 'item'; f.tabIndex = 0; f.dataset.i = i;
     f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ampliar: ' + p.t);
-    f.innerHTML = '<div class="fr"><img src="img/p/' + p.c + '.webp" alt="' + p.t + ', tatuagem de Leo Tattoo" width="720" height="900"></div><figcaption>' + p.t + '</figcaption>';
+    f.innerHTML = '<div class="fr"><img src="img/p/' + p.c + '.webp" alt="' + p.t + ', tatuagem de Leo Tattoo" width="720" height="900"></div>';
     grade.appendChild(f);
   });
   var itens = [].slice.call(grade.children);
@@ -109,12 +80,6 @@
     observar();
   }
   aplicar();
-  d.querySelectorAll('.filtros button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      d.querySelectorAll('.filtros button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-      filtro = b.dataset.f; limite = passoN; aplicar();
-    });
-  });
   mais.addEventListener('click', function () { limite += passoN; aplicar(); });
 
   /* lightbox */
