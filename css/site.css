@@ -80,15 +80,6 @@ button{font:inherit;color:inherit}
 .rod-marca.marca{justify-content:center}
 .rod-marca .m-leo{font-size:40px}
 .rod-marca .m-sub{height:30px;font-size:11px}
-/* adornos: traço fineline dele */
-.orn{position:absolute;z-index:0;pointer-events:none;opacity:.09;user-select:none}
-.orn-punhal{width:min(250px,18vw);-webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 75%,transparent);mask-image:linear-gradient(180deg,transparent,#000 15%,#000 75%,transparent)}
-.orn-e{left:4vw;top:140px}
-.orn-d{right:4vw;top:140px;transform:scaleX(-1)}
-.orn-e2{left:3vw;bottom:80px}
-.orn-d2{right:3vw;bottom:80px;transform:scaleX(-1)}
-.orn-lirios{width:min(560px,70vw);-webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
-.orn-c{left:50%;top:30px;transform:translateX(-50%);opacity:.08}
 
 .sec{position:relative;overflow:hidden;padding:clamp(80px,11vw,140px) var(--gut)}
 .sec>*:not(.orn){position:relative;z-index:1}
@@ -181,9 +172,6 @@ address{font-style:normal;font:400 26px/1.3 var(--serif)}
   .sobre{grid-template-columns:1fr;max-width:480px}
   .sobre-txt{align-items:center;text-align:center}
   .par figcaption{font-size:22px}
-  .orn{opacity:.06}
-  .orn-punhal{width:26vw}
-  .orn-e,.orn-e2{left:-6vw}.orn-d,.orn-d2{right:-6vw}
   .lb{padding:60px 8px 20px}
   .lb-n{top:auto;bottom:16px;transform:none;width:46px;height:46px}
   .lb img{max-height:calc(100svh - 230px)}
@@ -235,6 +223,25 @@ address{font-style:normal;font:400 26px/1.3 var(--serif)}
   .hero .bts .bt{width:auto}
 }
 @media (prefers-reduced-motion:reduce){.hero .nome,.hero .ficha,.hero .hero-base,.quadro{opacity:1!important;transform:none!important}}
-.orn-he{left:clamp(4px,2vw,40px);top:50%;transform:translateY(-50%);opacity:.1}
-.orn-hd{right:clamp(4px,2vw,40px);top:50%;transform:translateY(-50%) scaleX(-1);opacity:.1}
-@media (max-width:900px){.orn-he,.orn-hd{display:none}}
+
+/* fundo vivo (substitui os adornos de traço) */
+:root{--fv-a:47,102,230;--fv-b:150,190,230}
+/* fundo vivo LRGZ: textura de tinta que deriva devagar + luz de cor + grão animado.
+   Definir no :root  --fv-a (rgb da cor forte) e --fv-b (rgb de uma luz fria/neutra).
+   Seções sem fundo opaco (usar rgba baixo) para a textura aparecer por baixo. */
+html{background:var(--bg)}
+body{background:transparent!important}
+body::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;
+  background:
+    url(../img/textura.webp) 0 0/640px 640px,
+    radial-gradient(38% 34% at 18% 28%,rgba(var(--fv-a),.08),transparent 70%),
+    radial-gradient(42% 38% at 84% 72%,rgba(var(--fv-b),.07),transparent 72%);
+  animation:fv-deriva 38s ease-in-out infinite alternate;will-change:transform}
+body::after{content:"";position:fixed;inset:-60%;z-index:90;pointer-events:none;
+  background:url(../img/grao-fino.webp) 0 0/256px 256px;opacity:.07;
+  animation:fv-grao .8s steps(1) infinite;will-change:transform}
+@keyframes fv-deriva{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-3%,2%,0) scale(1.05)}100%{transform:translate3d(3%,-2%,0) scale(1.08)}}
+@keyframes fv-grao{0%{transform:translate(0,0)}16%{transform:translate(-4%,3%)}33%{transform:translate(3%,-5%)}50%{transform:translate(-2%,6%)}66%{transform:translate(5%,1%)}83%{transform:translate(-5%,-3%)}}
+@media (max-width:900px){body::after{opacity:.06}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+.sec-2{background:rgba(255,255,255,.018)!important}
