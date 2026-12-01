@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leo Tattoo · Realismo e tatuagens personalizadas em Parnamirim</title>
+<meta name="description" content="Leo Tattoo, estúdio de tatuagem e piercing em Parnamirim-RN. Realismo em preto e cinza, fineline e tatuagens personalizadas.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0e14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Leo Tattoo · Parnamirim-RN">
+<meta property="og:description" content="Realismo em preto e cinza, fineline e tatuagens personalizadas. Atenção a cada traço.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
+<link rel="preload" href="fonts/young.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schib.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-m.webp" as="image" media="(max-width:900px)">
+<link rel="preload" href="img/hero.webp" as="image" media="(min-width:901px)">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <nav class="nav nav-e" aria-label="Seções">
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#desenho">Desenho</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+  <a class="marca" href="#inicio">Leo Tattoo</a>
+  <nav class="nav nav-d" aria-label="Mais seções">
+    <a href="#estudio">Estúdio</a>
+    <a class="bt bt-p bt-s" href="#marcar">Orçamento</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta"><span></span><span></span></button>
+</header>
+<div class="gaveta" id="gaveta" hidden>
+  <a href="#trabalhos">Trabalhos</a>
+  <a href="#desenho">Do papel à pele</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#estudio">Estúdio</a>
+  <a class="bt bt-p" href="#marcar">Pedir orçamento</a>
+</div>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="palco" id="palco">
+    <canvas class="fumaca" id="fumaca" aria-hidden="true"></canvas>
+    <div class="nome-wrap" id="nomeWrap">
+      <h1 class="nome"><span>L</span><span>E</span><span>O</span></h1>
+      <p class="cargo">Realismo e tatuagens personalizadas</p>
+    </div>
+    <figure class="peca" id="peca">
+      <picture>
+        <source media="(max-width:900px)" srcset="img/hero-m.webp">
+        <img id="pecaImg" src="img/hero.webp" alt="Mulher com serpente em realismo preto e cinza na perna, tatuagem de Leo" width="2400" height="2700">
+      </picture>
+    </figure>
+    <p class="traco-frase" id="tracoFrase">Atenção a cada traço.</p>
+    <div class="hero-base" id="heroBase">
+      <a class="bt bt-p" href="#marcar">Pedir orçamento</a>
+      <a class="bt bt-o" href="#trabalhos">Ver trabalhos</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trabalhos">
+  <img class="orn orn-punhal orn-e" src="img/orn/punhal.webp" alt="" aria-hidden="true">
+  <img class="orn orn-punhal orn-d" src="img/orn/punhal.webp" alt="" aria-hidden="true">
+  <div class="cab rev">
+    <h2>Trabalhos</h2>
+    <p>Realismo em preto e cinza, fineline, floral e escritas. Cada peça é desenhada para quem vai usar.</p>
+  </div>
+  <div class="filtros rev" role="group" aria-label="Filtrar por estilo">
+    <button class="on" data-f="todos" aria-pressed="true">Todos</button>
+    <button data-f="real" aria-pressed="false">Realismo</button>
+    <button data-f="fine" aria-pressed="false">Fineline e floral</button>
+    <button data-f="esc" aria-pressed="false">Escritas e símbolos</button>
+  </div>
+  <div class="grade" id="grade"></div>
+  <div class="centro"><button class="bt bt-o" id="mais" hidden>Ver mais</button></div>
+</section>
+
+<section class="sec sec-2" id="desenho">
+  <img class="orn orn-lirios orn-c" src="img/orn/lirios.webp" alt="" aria-hidden="true">
+  <div class="cab rev">
+    <h2>Do papel à pele</h2>
+    <p>O desenho nasce da sua ideia e é ajustado ao seu corpo antes da primeira linha. O que você aprova no papel é o que fica na pele.</p>
+  </div>
+  <div class="par rev">
+    <figure><div class="fr"><img src="img/folha.webp" alt="Desenho impresso da pomba com flores e a frase Forever in my heart" width="900" height="1125"></div><figcaption>O desenho</figcaption></figure>
+    <figure><div class="fr"><img src="img/pele.webp" alt="A mesma pomba com flores tatuada na perna" width="900" height="1125"></div><figcaption>Na pele</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="sobre">
+  <img class="orn orn-punhal orn-e2" src="img/orn/punhal.webp" alt="" aria-hidden="true">
+  <img class="orn orn-punhal orn-d2" src="img/orn/punhal.webp" alt="" aria-hidden="true">
+  <div class="sobre">
+    <figure class="retrato rev"><img src="img/c1.webp" alt="Leo tatuando no estúdio" width="900" height="1125"></figure>
+    <div class="sobre-txt rev">
+      <h2>Leo, LM Tattoo Artist</h2>
+      <p>Tatuador em Parnamirim, no Rio Grande do Norte. Faz realismo em preto e cinza, de rostos e figuras religiosas a animais, e também fineline, floral e escritas delicadas.</p>
+      <p>Nada sai de catálogo: cada tatuagem é personalizada, feita com significado e atenção a cada traço. O estúdio também faz piercing.</p>
+      <div class="dupla">
+        <img src="img/c2.webp" alt="Leo tatuando com o desenho ao lado" width="900" height="1125">
+        <img src="img/c3.webp" alt="Leo em sessão no braço de um cliente" width="900" height="1125">
+      </div>
+      <a class="bt bt-o" href="https://www.instagram.com/leotattoo_31/" target="_blank" rel="noopener">@leotattoo_31</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-2" id="marcar">
+  <img class="orn orn-lirios orn-c" src="img/orn/lirios.webp" alt="" aria-hidden="true">
+  <div class="cab rev">
+    <h2>Sua tatuagem, desenhada para você</h2>
+    <p>Conte a ideia aqui. O pedido chega pronto no WhatsApp do Leo e o orçamento é sem compromisso.</p>
+  </div>
+  <ol class="passos rev">
+    <li><b>Ideia</b><span>Você conta o que quer e o significado.</span></li>
+    <li><b>Desenho</b><span>A arte é feita para o seu corpo.</span></li>
+    <li><b>Sessão</b><span>Com calma, traço por traço.</span></li>
+    <li><b>Cuidados</b><span>Orientação até cicatrizar.</span></li>
+  </ol>
+  <form class="form rev" id="form" novalidate>
+    <label class="campo">Seu nome
+      <input name="nome" autocomplete="name" required>
+      <span class="erro" id="erro" hidden>Escreva seu nome para enviar.</span>
+    </label>
+    <fieldset class="campo"><legend>Estilo</legend>
+      <div class="chips">
+        <label><input type="radio" name="estilo" value="Realismo preto e cinza" checked><span>Realismo</span></label>
+        <label><input type="radio" name="estilo" value="Fineline e floral"><span>Fineline e floral</span></label>
+        <label><input type="radio" name="estilo" value="Escrita"><span>Escrita</span></label>
+        <label><input type="radio" name="estilo" value="Religioso"><span>Religioso</span></label>
+        <label><input type="radio" name="estilo" value="Ainda não sei"><span>Ainda não sei</span></label>
+      </div>
+    </fieldset>
+    <div class="duas">
+      <label class="campo">Local do corpo
+        <input name="local" placeholder="Ex.: braço, perna, costas">
+      </label>
+      <label class="campo">Tamanho
+        <select name="tamanho">
+          <option>Até 10 cm</option>
+          <option selected>Médio, 10 a 20 cm</option>
+          <option>Grande, mais de 20 cm</option>
+          <option>Fechamento</option>
+        </select>
+      </label>
+    </div>
+    <label class="campo">Conte a sua ideia
+      <textarea name="ideia" id="ideia" rows="4" placeholder="O que você quer, o significado, referências"></textarea>
+    </label>
+    <label class="campo">Disponibilidade
+      <select name="quando">
+        <option>O quanto antes</option>
+        <option selected>Nos próximos 30 dias</option>
+        <option>Em 2 ou 3 meses</option>
+        <option>Só quero o orçamento</option>
+      </select>
+    </label>
+    <button class="bt bt-p bt-l" type="submit">Enviar pelo WhatsApp</button>
+  </form>
+</section>
+
+<section class="sec" id="estudio">
+  <img class="orn orn-punhal orn-e" src="img/orn/punhal.webp" alt="" aria-hidden="true">
+  <img class="orn orn-punhal orn-d" src="img/orn/punhal.webp" alt="" aria-hidden="true">
+  <div class="cab rev">
+    <h2>O estúdio</h2>
+    <p>Tatuagem e piercing em Santos Reis, Parnamirim.</p>
+  </div>
+  <div class="estudio rev">
+    <iframe title="Mapa do Leo Tattoo" src="https://www.google.com/maps?q=Rua+Jos%C3%A9+Augusto+Nunes,+18,+Santos+Reis,+Parnamirim+-+RN&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <address>Rua José Augusto Nunes, 18<br>Santos Reis, Parnamirim-RN</address>
+    <div class="bts">
+      <a class="bt bt-p" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Jos%C3%A9+Augusto+Nunes,+18,+Santos+Reis,+Parnamirim+-+RN" target="_blank" rel="noopener">Como chegar</a>
+      <a class="bt bt-o" href="https://wa.me/5584998654564" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p class="rod-marca">Leo Tattoo</p>
+  <p>Tatuagem e piercing · Parnamirim · RN</p>
+  <p class="lrgz">Site por <a href="https://lrgz.com.br" target="_blank" rel="noopener">L R G Z</a></p>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Trabalho ampliado">
+  <button class="lb-x" id="lbX" aria-label="Fechar">Fechar</button>
+  <button class="lb-n lb-p" id="lbP" aria-label="Anterior">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption><span id="lbCap"></span><button class="bt bt-p" id="lbQuero">Quero uma assim</button></figcaption></figure>
+  <button class="lb-n lb-s" id="lbS" aria-label="Próxima">›</button>
+</div>
+
+<script src="js/obras.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
