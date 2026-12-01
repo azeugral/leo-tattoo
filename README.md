@@ -8,7 +8,7 @@ Publicada em https://azeugral.github.io/leo-tattoo/ (noindex).
 
 - Paleta fria: noite #0a0e14, gelo #e7edf2, cobalto #2f66e6. Fundo do hero: fumaça de tinta em WebGL (meia resolução, só no desktop, pausa fora da tela).
 - Fontes: Young Serif + Schibsted Grotesk (self-hosted).
-- Adornos: o punhal com mariposa (post Dd IdMayouH3) e os lírios das costas (DgXdCnvhCdJ), extraídos do traço dele em `tools/prep.py`.
+- Adornos: o punhal com mariposa (post DdIdMayouH3) e os lírios das costas (DgXdCnvhCdJ), extraídos do traço dele em `tools/prep.py`.
 
 ## CONFIRMAR
 - Nome completo e se "LM" é a marca (camiseta "TATTOO · LM · STUDIO").
